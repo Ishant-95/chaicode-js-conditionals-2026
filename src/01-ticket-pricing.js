@@ -23,5 +23,10 @@
  * @returns {number} The ticket price, or -1 for invalid input
  */
 export function getTicketPrice(age, isWeekend) {
-  // Your code here
+  if(age < 0) return -1;
+  const extra = isWeekend? 3:0;
+  if(age < 13) return 8 + extra;
+  else if(age < 18) return 12 + extra;
+  else if(age < 60) return 15 + extra;
+  else if(age >= 60) return 10 + extra;
 }
