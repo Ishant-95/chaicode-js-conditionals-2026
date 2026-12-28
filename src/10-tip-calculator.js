@@ -30,5 +30,15 @@
  * @returns {{ tipPercentage: number, tipAmount: number, totalAmount: number } | null}
  */
 export function calculateTip(billAmount, serviceRating) {
-  // Your code here
+  // if(billAmount <= 0 || !/[1-5]/.test(serviceRating)) return null;
+  // can't catch 3.5
+  
+  const tipPersentage = {
+    1:5, 2:10, 3:15, 4:20, 5:25
+  }
+  if (billAmount <= 0 || !Object.hasOwn(tipPersentage, serviceRating)) return null;
+
+  let tip = Number((billAmount * tipPersentage[serviceRating] / 100).toFixed(2))
+
+  return { tipPercentage: tipPersentage[serviceRating], tipAmount: tip, totalAmount: billAmount + tip }
 }
