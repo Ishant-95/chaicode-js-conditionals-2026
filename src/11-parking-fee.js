@@ -33,5 +33,13 @@
  * @returns {number} Parking fee or -1 for invalid input
  */
 export function calculateParkingFee(hours, vehicleType) {
-  // Your code here
+  if(hours <= 0) return -1;
+  const rates = {//[first hour,then, cap]
+    "car": [5,3,30], "motorcycle":[3,2,18], "bus":[10,7,60]
+  }
+  if(!Object.hasOwn(rates, vehicleType)) return -1;
+
+  const cost = rates[vehicleType][0] + (Math.ceil(hours)-1) * rates[vehicleType][1];
+  
+  return cost > rates[vehicleType][2] ? rates[vehicleType][2] : cost;
 }
