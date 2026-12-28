@@ -26,5 +26,18 @@
  * @returns {string} "weak", "medium", "strong", or "very strong"
  */
 export function checkPasswordStrength(password) {
-  // Your code here
+  if (!password || typeof password !== "string") return "weak"
+  
+  const StrengthLevel = {
+    0:"weak", 1:"weak", 2:"medium", 3:"medium", 4:"strong", 5:"very strong"
+  }
+  let level = 0;
+
+  if(password.length >= 8) level++
+  if(/[A-Z]/.test(password)) level++
+  if(/[a-z]/.test(password)) level++
+  if(/[0-9]/.test(password)) level++
+  if(/[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)) level++
+
+  return StrengthLevel[level];
 }
