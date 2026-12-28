@@ -31,5 +31,95 @@
  * @returns {number} Total price or -1 for invalid input
  */
 export function calculateCoffeePrice(size, type, extras = {}) {
-  // Your code here
+  const sizePrices = {
+    small: 3,
+    medium: 4,
+    large: 5
+  };
+
+  const typePrices = {
+    regular: 0,
+    latte: 1,
+    cappuccino: 1.50,
+    mocha: 2
+  };
+
+  // Validate inputs
+  if (!(size in sizePrices) || !(type in typePrices)) {
+    return -1;
+  }
+
+  let total = sizePrices[size] + typePrices[type];
+
+  // Add extras
+  if (extras.whippedCream) total += 0.50;
+  if (extras.extraShot) total += 0.75;
+
+  return Number(total.toFixed(2));
 }
+
+// export function calculateCoffeePrice(size, type, extras = {}) {
+
+//   let total = 0.00;
+
+//   switch(size){
+//     case "small":
+//       total += 3
+//       break
+//     case "medium":
+//       total += 4
+//       break
+//     case "large":
+//       total += 5
+//       break
+//     default:
+//       return -1;
+//   }
+//   switch(type){
+//     case "regular":
+//       total += 0
+//       break
+//     case "latte":
+//       total += 1
+//       break
+//     case "cappuccino":
+//       total += 1.50
+//       break
+//     case "mocha":
+//       total += 2
+//       break
+//     default:
+//       return -1;
+
+//     }
+//     if(extras.extraShot)  total += 0.75;
+//     if(extras.whippedCream)  total += 0.50;
+//     return total;
+// }
+// export function calculateCoffeePrice(size, type, extras = {}) {
+//   const sizePrices = {
+//     small: 3,
+//     medium: 4,
+//     large: 5
+//   };
+
+//   const typePrices = {
+//     regular: 0,
+//     latte: 1,
+//     cappuccino: 1.50,
+//     mocha: 2
+//   };
+
+//   // Validate inputs
+//   if (!(size in sizePrices) || !(type in typePrices)) {
+//     return -1;
+//   }
+
+//   let total = sizePrices[size] + typePrices[type];
+
+//   // Add extras
+//   if (extras.whippedCream) total += 0.50;
+//   if (extras.extraShot) total += 0.75;
+
+//   return Number(total.toFixed(2));
+// }
