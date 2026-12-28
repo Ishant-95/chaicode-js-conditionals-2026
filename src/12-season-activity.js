@@ -32,23 +32,16 @@
  */
 export function getSeasonActivity(month, temperature) {
   if(month < 1 || month > 12)return null;
-  const weather = {
-    12: "Winter",
-    1: "Winter",
-    2: "Winter",
-    3: "Spring",
-    4: "Spring",
-    5: "Spring",
-    6: "Summer",
-    7: "Summer",
-    8: "Summer",
-    9: "Autumn",
-    10: "Autumn",
-    11: "Autumn",
-  }
+  const seasons = [
+    "Winter", "Winter",
+    "Spring", "Spring", "Spring",
+    "Summer", "Summer", "Summer",
+    "Autumn", "Autumn", "Autumn",
+    "Winter"
+  ];
 
-  function getActivity(season, temp) {
-    switch (season) {
+  function getActivity(temp) {
+    switch (seasons[month-1]) {
       case "Winter":
         return temp < 0 ? "skiing" : "ice skating";
       case "Spring":
@@ -62,5 +55,5 @@ export function getSeasonActivity(month, temperature) {
     }
   }
 
-  return { season: weather[month], activity: getActivity(weather[month], temperature) };
+  return { season: seasons[month-1], activity: getActivity(temperature) };
 }
