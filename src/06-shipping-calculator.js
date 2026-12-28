@@ -29,27 +29,49 @@
  * @returns {number} Shipping cost, 0 for free shipping, or -1 for invalid input
  */
 export function calculateShipping(weight, country, orderTotal) {
-  if(weight <= 0) return -1;
-  if(orderTotal < 0) return -1;
-  
-  if(country == "US"){
-    if(orderTotal > 50) return 0;
-    if( weight <= 1)
-       return 5;
-    else if(weight <= 5)
-      return 10;
-    else
-      return 15;
-  }
-  else{
-    if(orderTotal > 100) return 0;
-    if(weight <= 1) {
-      return 15;
-    } else if(weight <= 5) {
-      return 25;
-    } else {
-          return 40;
-    }
-  }
+  // Validate inputs
+  if (weight <= 0 || orderTotal < 0) return -1;
 
+  const isDomestic = country === "US";
+
+  // Free shipping
+  if (isDomestic && orderTotal > 50) return 0;
+  if (!isDomestic && orderTotal > 100) return 0;
+
+  // Shipping prices
+  const prices = isDomestic
+    ? [5, 10, 15]
+    : [15, 25, 40];
+
+  // Calculate shipping based on weight
+  if (weight <= 1) return prices[0];
+  if (weight <= 5) return prices[1];
+
+  return prices[2];
 }
+
+// export function calculateShipping(weight, country, orderTotal) {
+//   if(weight <= 0) return -1;
+//   if(orderTotal < 0) return -1;
+  
+//   if(country == "US"){
+//     if(orderTotal > 50) return 0;
+//     if( weight <= 1)
+//        return 5;
+//     else if(weight <= 5)
+//       return 10;
+//     else
+//       return 15;
+//   }
+//   else{
+//     if(orderTotal > 100) return 0;
+//     if(weight <= 1) {
+//       return 15;
+//     } else if(weight <= 5) {
+//       return 25;
+//     } else {
+//           return 40;
+//     }
+//   }
+
+// }
