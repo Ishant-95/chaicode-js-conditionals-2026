@@ -36,9 +36,16 @@ export function calculateTip(billAmount, serviceRating) {
   const tipPersentage = {
     1:5, 2:10, 3:15, 4:20, 5:25
   }
-  if (billAmount <= 0 || !Object.hasOwn(tipPersentage, serviceRating)) return null;
+  if (billAmount <= 0 || !(serviceRating in tipPersentage)) return null;
+  // if (billAmount <= 0 || !Object.hasOwn(tipPersentage, serviceRating)) return null;
 
   let tip = Number((billAmount * tipPersentage[serviceRating] / 100).toFixed(2))
 
   return { tipPercentage: tipPersentage[serviceRating], tipAmount: tip, totalAmount: billAmount + tip }
 }
+
+/*
+The takeaway:
+- Use in when you want to know whether a property is accessible, including through inheritance.
+- Use Object.hasOwn() when you want to know whether an object directly owns a property.
+*/
